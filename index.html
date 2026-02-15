@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Board Overlay</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- OBS / StreamElements: 투명 오버레이 (배경은 별도) -->
+  <div id="app" aria-label="board-game-overlay">
+    <!-- 하단 보드 UI 이미지 -->
+    <img id="boardUi" alt="" />
+
+    <!-- 커서 -->
+    <img id="cursor" alt="" />
+
+    <!-- 스코어 보드 -->
+    <div id="scoreWrap" aria-hidden="true">
+        <div id="score"></div>
+
+        <div id="gauges" aria-hidden="true">
+            <!-- 0 drink -->
+            <div class="gaugeRow row--0" data-cat="drink">
+                <div class="gauge__bar"><div class="gaugeFill"></div></div>
+                <div class="gauge__ctrl" aria-hidden="true">
+                    <button type="button" class="gaugeMinus" tabindex="-1"></button>
+                    <input class="gaugeInput" type="number" value="" min="0" max="100" step="10" tabindex="-1" />
+                    <button type="button" class="gaugePlus" tabindex="-1"></button>
+                </div>
+            </div>
+
+            <!-- 1 hydrate -->
+            <div class="gaugeRow row--1" data-cat="hydrate">
+                <div class="gauge__bar"><div class="gaugeFill"></div></div>
+                <div class="gauge__ctrl" aria-hidden="true">
+                <button type="button" class="gaugeMinus" tabindex="-1"></button>
+                <input class="gaugeInput" type="number" value="" min="0" max="100" step="10" tabindex="-1" />
+                <button type="button" class="gaugePlus" tabindex="-1"></button>
+                </div>
+            </div>
+
+            <!-- 2 mission -->
+            <div class="gaugeRow row--2" data-cat="mission">
+                <div class="gauge__bar"><div class="gaugeFill"></div></div>
+                <div class="gauge__ctrl" aria-hidden="true">
+                <button type="button" class="gaugeMinus" tabindex="-1"></button>
+                <input class="gaugeInput" type="number" value="" min="0" max="100" step="10" tabindex="-1" />
+                <button type="button" class="gaugePlus" tabindex="-1"></button>
+                </div>
+            </div>
+
+            <!-- 3 photo -->
+            <div class="gaugeRow row--3" data-cat="photo">
+                <div class="gauge__bar"><div class="gaugeFill"></div></div>
+                <div class="gauge__ctrl" aria-hidden="true">
+                <button type="button" class="gaugeMinus" tabindex="-1"></button>
+                <input class="gaugeInput" type="number" value="" min="0" max="100" step="10" tabindex="-1" />
+                <button type="button" class="gaugePlus" tabindex="-1"></button>
+                </div>
+            </div>
+
+            <!-- 4 ask -->
+            <div class="gaugeRow row--4" data-cat="ask">
+                <div class="gauge__bar"><div class="gaugeFill"></div></div>
+                <div class="gauge__ctrl" aria-hidden="true">
+                <button type="button" class="gaugeMinus" tabindex="-1"></button>
+                <input class="gaugeInput" type="number" value="" min="0" max="100" step="10" tabindex="-1" />
+                <button type="button" class="gaugePlus" tabindex="-1"></button>
+                </div>
+            </div>
+
+            <!-- 5 call -->
+            <div class="gaugeRow row--5" data-cat="call">
+                <div class="gauge__bar"><div class="gaugeFill"></div></div>
+                <div class="gauge__ctrl" aria-hidden="true">
+                <button type="button" class="gaugeMinus" tabindex="-1"></button>
+                <input class="gaugeInput" type="number" value="" min="0" max="100" step="10" tabindex="-1" />
+                <button type="button" class="gaugePlus" tabindex="-1"></button>
+                </div>
+            </div>
+
+            <!-- 6 talk -->
+            <div class="gaugeRow row--6" data-cat="talk">
+                <div class="gauge__bar"><div class="gaugeFill"></div></div>
+                <div class="gauge__ctrl" aria-hidden="true">
+                <button type="button" class="gaugeMinus" tabindex="-1"></button>
+                <input class="gaugeInput" type="number" value="" min="0" max="100" step="10" tabindex="-1" />
+                <button type="button" class="gaugePlus" tabindex="-1"></button>
+                </div>
+            </div>
+
+            <!-- 7 clap -->
+            <div class="gaugeRow row--7" data-cat="clap">
+                <div class="gauge__bar"><div class="gaugeFill"></div></div>
+                <div class="gauge__ctrl" aria-hidden="true">
+                <button type="button" class="gaugeMinus" tabindex="-1"></button>
+                <input class="gaugeInput" type="number" value="" min="0" max="100" step="10" tabindex="-1" />
+                <button type="button" class="gaugePlus" tabindex="-1"></button>
+                </div>
+            </div>
+
+            <!-- 8 squat -->
+            <div class="gaugeRow row--8" data-cat="squat">
+                <div class="gauge__bar"><div class="gaugeFill"></div></div>
+                <div class="gauge__ctrl" aria-hidden="true">
+                <button type="button" class="gaugeMinus" tabindex="-1"></button>
+                <input class="gaugeInput" type="number" value="" min="0" max="100" step="10" tabindex="-1" />
+                <button type="button" class="gaugePlus" tabindex="-1"></button>
+                </div>
+            </div>
+
+            <!-- 9 twist -->
+            <div class="gaugeRow row--9" data-cat="twist">
+                <div class="gauge__bar"><div class="gaugeFill"></div></div>
+                <div class="gauge__ctrl" aria-hidden="true">
+                <button type="button" class="gaugeMinus" tabindex="-1"></button>
+                <input class="gaugeInput" type="number" value="" min="0" max="100" step="10" tabindex="-1" />
+                <button type="button" class="gaugePlus" tabindex="-1"></button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 주사위 -->
+    <div id="dice" class="dice is-hide" aria-hidden="true" data-face="1">
+      <span class="pip p1"></span>
+      <span class="pip p2"></span>
+      <span class="pip p3"></span>
+      <span class="pip p4"></span>
+      <span class="pip p5"></span>
+      <span class="pip p6"></span>
+      <span class="pip p7"></span>
+      <span class="pip p8"></span>
+      <span class="pip p9"></span>
+    </div>
+
+    <!-- 디버그 텍스트 -->
+    <div id="debug">
+      <div id="line1"></div>
+      <div id="line2"></div>
+    </div>
+
+    <!-- 룰렛(슬롯) 오버레이 -->
+    <div id="roulette" class="roulette is-hide" aria-hidden="true">
+    <div class="roulette__title" id="rouletteTitle">
+        <span class="roulette__name">[Name]</span> just donated!
+    </div>
+
+    <div class="roulette__bar">
+        <span class="roulette__dot roulette__dot--left" aria-hidden="true"></span>
+
+        <div class="roulette__content">
+            <div class="roulette__slots" aria-label="slot-reels">
+            <div class="reel"><div class="reel__track" id="reel1"></div></div>
+            <div class="reel"><div class="reel__track" id="reel2"></div></div>
+            <div class="reel"><div class="reel__track" id="reel3"></div></div>
+            </div>
+        </div>
+
+        <span class="roulette__dot roulette__dot--right" aria-hidden="true"></span>
+    </div>
+    </div>
+
+    <!-- 미션 팝업 (게이지 100% 도달 시) -->
+    <div id="missionPopup" class="missionPopup is-hide" aria-hidden="true">
+      <div class="missionPopup__inner">
+        <div class="missionPopup__icon" id="missionPopupIcon" aria-hidden="true">⭐</div>
+        <div class="missionPopup__text">
+          <div class="missionPopup__label">MISSION</div>
+          <div class="missionPopup__title" id="missionPopupTitle">Mission</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script src="./ui.js"></script>
+</body>
+</html>
